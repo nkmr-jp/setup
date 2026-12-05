@@ -38,6 +38,7 @@ export PATH="$HOME/.cargo/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"   # Antigravity CLI is also installed here.
 export PATH="$HOME/.grok/bin:$PATH"
 export PATH="/usr/local/Caskroom/miniconda/base/bin:$PATH"
+[[ -f "$HOME/.config/vite-plus/env" ]] && . "$HOME/.config/vite-plus/env"   # Vite+ (https://viteplus.dev)
 
 # For installing Command binaries
 export PATH="$HOME/src/bin:$PATH"

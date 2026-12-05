@@ -1,5 +1,35 @@
 [
   {
+    "key": "ctrl+alt+arrowleft",
+    "command": "rightPanel.widen",
+    "when": "rightPanelOpen"
+  },
+  {
+    "key": "ctrl+alt+arrowright",
+    "command": "rightPanel.narrow",
+    "when": "rightPanelOpen"
+  },
+  {
+    "key": "cmd+alt+arrowleft",
+    "command": "rightPanel.previousTab",
+    "when": "rightPanelOpen && isMac"
+  },
+  {
+    "key": "cmd+alt+arrowright",
+    "command": "rightPanel.nextTab",
+    "when": "rightPanelOpen && isMac"
+  },
+  {
+    "key": "ctrl+alt+arrowup",
+    "command": "terminal.grow",
+    "when": "terminalOpen"
+  },
+  {
+    "key": "ctrl+alt+arrowdown",
+    "command": "terminal.shrink",
+    "when": "terminalOpen"
+  },
+  {
     "key": "ctrl+alt+[",
     "command": "terminal.previous",
     "when": "terminalFocus && !isMac"
@@ -40,27 +70,12 @@
     "command": "workspace.focusPrevious"
   },
   {
-    "key": "mod+[",
-    "command": "navigation.back",
-    "when": "!terminalFocus"
-  },
-  {
-    "key": "mod+]",
-    "command": "navigation.forward",
-    "when": "!terminalFocus"
-  },
-  {
     "key": "mod+j",
     "command": "terminal.toggle"
   },
   {
     "key": "mod+alt+b",
     "command": "rightPanel.toggle"
-  },
-  {
-    "key": "mod+enter",
-    "command": "rightPanel.toggleMaximized",
-    "when": "rightPanelOpen"
   },
   {
     "key": "mod+shift+b",
@@ -304,11 +319,6 @@
     "when": "!terminalFocus"
   },
   {
-    "key": "mod+shift+p",
-    "command": "thread.pin",
-    "when": "!terminalFocus"
-  },
-  {
     "key": "mod+z",
     "command": "thread.undo",
     "when": "!terminalFocus && !editableFocus"
@@ -450,5 +460,20 @@
     "key": "mod+alt+arrowup",
     "command": "thread.editQueuedMessage",
     "when": "composerFocus"
+  },
+  {
+    "key": "ctrl+arrowleft",
+    "command": "navigation.back",
+    "when": "!terminalFocus"
+  },
+  {
+    "key": "ctrl+arrowright",
+    "command": "navigation.forward",
+    "when": "!terminalFocus"
+  },
+  {
+    "key": "alt+p",
+    "command": "thread.pin",
+    "when": "!terminalFocus"
   }
 ]

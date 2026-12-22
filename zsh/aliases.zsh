@@ -44,3 +44,7 @@ alias restish='noglob restish'
 
 # dbt Fusion (installed to ~/.local/bin by the dbt installer; PATH is set in zsh/env.zsh)
 alias dbtf="$HOME/.local/bin/dbt"
+
+# Text-to-speech
+alias ep='edge-playback --rate "+25%" -v ja-JP-NanamiNeural --text'
+# alias ep='edge-playback --rate "+25%" -v ja-JP-KeitaNeural --text'

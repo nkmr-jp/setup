@@ -252,7 +252,6 @@ setup/
 │   ├── anyenv.zsh    # Cached anyenv initialization
 │   ├── goenv.zsh     # GOROOT / GOPATH resolution
 │   ├── prompt-line.zsh # Background PromptLine cache refresh
-│   ├── ai.zsh        # AI tools
 │   ├── iterm2.zsh    # iTerm2 shell integration
 │   └── orca.zsh      # Orca workspace name reset (see orca/README.md)
 ├── tools/            # Tool-specific configurations
@@ -261,60 +260,12 @@ setup/
 └── gitconfig-signing # Signing settings for public repositories (loaded by includeIf)
 ```
 
-## Claude Code Plugins
+## Agent Plugins
 
-Register this repository as a marketplace and install the plugins you need.
-Run these commands from `~/ghq/github.com/nkmr-jp/setup`.
-
-```sh
-claude plugin marketplace add . --scope user
-claude plugin install cmux@setup --scope user
-claude plugin install session-monitor@setup --scope user
-```
-
-- `cmux`: Workspace, pane, and notification commands, with hooks that synchronize Claude Code status to the sidebar.
-- `session-monitor`: Hooks that aggregate Claude Code session states for display in xbar.
-
-`--scope user` installs plugins for your user account. Install only the plugins you need.
-See [cmux](plugins/cmux/README.md) and [session-monitor](plugins/session-monitor/README.md) for prerequisites and integration settings.
-
-## Codex Plugins
-
-Register this repository's marketplace and install the plugins you need:
-
-```sh
-codex plugin marketplace add "$HOME/ghq/github.com/nkmr-jp/setup"
-codex plugin add cmux@setup
-codex plugin add session-monitor@setup
-```
-
-- `cmux`: Skills for cmux workspaces, panes, notifications, and browsers, plus status synchronization hooks
-- `session-monitor`: Hooks that aggregate Codex / Claude Code session states for display in xbar
-
-Start a new thread after installation to load the plugins. See [cmux](plugins/cmux/README.md) and [session-monitor](plugins/session-monitor/README.md) for prerequisites and Claude Code installation instructions.
-
-## Devin CLI Plugins
-
-Install plugins from this repository's subfolders:
-
-```sh
-devin plugins install nkmr-jp/setup#plugins/cmux
-```
-
-- `cmux`: Skills for cmux workspaces, panes, notifications, and browsers, plus status synchronization hooks
-
-For local development, `devin plugins install --local <path>` links the source
-folder so edits apply on the next session. See [cmux](plugins/cmux/README.md)
-for prerequisites and details.
-
-## Antigravity (AGY) Plugins
-
-For Google Antigravity (AGY CLI / IDE), use the AGY CLI native importer:
-
-```sh
-agy plugin install "$HOME/ghq/github.com/nkmr-jp/setup/plugins/cmux"
-agy plugin install "$HOME/ghq/github.com/nkmr-jp/setup/plugins/session-monitor"
-```
+The `session-monitor` plugin and the AI tool aliases (`zsh/ai.zsh`) moved to the private
+nkmr-jp/agent-settings repository, and the `setup` plugin marketplace is retired.
+The copies left under `plugins/` are no longer maintained and will be removed.
+`zsh/init.zsh` loads the aliases only when that repository is cloned.
 
 ## Zsh Configuration
 Get plugin

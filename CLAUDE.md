@@ -1,7 +1,7 @@
 # setup
 
 Manage OS settings, general shell configuration, tool settings, and helper scripts.
-Agent-specific user settings live in agent-settings; cmux, xbar, and plugin implementations remain here.
+Agent-specific settings, plugins, and AI tool aliases live in agent-settings (private). The copies under `plugins/` are retired; do not edit them.
 
 - The canonical cmux settings live in `cmux/`. `cmux/link.sh` links the two configuration files individually and backs up existing targets.
 - The `plugins/cmux` plugin serves Claude Code, Codex, Devin CLI, and AGY. Hooks are split per agent: `hooks/claude.json` (Claude Code, via the `.claude-plugin/plugin.json` `hooks` field), `hooks/hooks.json` (Devin CLI and Codex — Devin rejects files containing events it does not support, so `Notification` must stay out), and the root `hooks.json` (AGY format). The root `plugin.json` is a real file, not a symlink, so AGY never sees the Claude `hooks` field. `hooks/hooks.json` also registers `hooks/scripts/devin-statusline-hook.sh`, a Devin-only status line that appends dir/branch/session/model/elapsed/context tokens/diff to the cmux workspace title after a ` ▸ ` marker (`workspace-action rename`), reading `~/.local/share/devin/cli/sessions.db` and the session mapping in `~/.claude/cmux/hook-sessions.json`.

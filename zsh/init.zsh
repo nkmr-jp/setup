@@ -63,7 +63,10 @@ source "$SETUP_DIR/zsh/gcloud.zsh"
 source "$SETUP_DIR/zsh/anyenv.zsh"
 source "$SETUP_DIR/zsh/goenv.zsh"
 source "$SETUP_DIR/zsh/prompt-line.zsh"
-source "$SETUP_DIR/zsh/ai.zsh"
+# AI tool aliases live in the agent-settings repository; skip them when it is not cloned.
+AGENT_SETTINGS_ZSH="$HOME/ghq/github.com/nkmr-jp/agent-settings/zsh/ai.zsh"
+[[ -r "$AGENT_SETTINGS_ZSH" ]] && source "$AGENT_SETTINGS_ZSH"
+unset AGENT_SETTINGS_ZSH
 source "$SETUP_DIR/zsh/aliases.zsh"
 source "$SETUP_DIR/zsh/functions.zsh"
 source "$SETUP_DIR/zsh/redact-env.zsh"

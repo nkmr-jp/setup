@@ -72,3 +72,7 @@ export CLAUDE_CODE_NO_FLICKER=1
 # gwt.zsh resolves the projects/ layout (<repo>/projects/<project>/),
 # so this value points to the repository root.
 export GWT_ISSUES_REPO_DIR="$HOME/ghq/github.com/nkmr-jp/issues"
+
+# Disable cmux Codex hook injection to prevent automatic addition of
+# --dangerously-bypass-hook-trust, which bypasses hook trust checks.
+export CMUX_CODEX_HOOKS_DISABLED=1

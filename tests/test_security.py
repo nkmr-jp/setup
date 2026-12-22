@@ -171,7 +171,7 @@ class SecurityTest(unittest.TestCase):
         (source / "kalloc1024.2m.sh").unlink()
         target = self.home / "existing plugins"
         target.mkdir()
-        existing = target / "claude-sessions.5s.sh"
+        existing = target / "focus.5s.sh"
         existing.write_text("keep custom implementation")
         missing_target = self.home / "not created"
         for destination in (target, missing_target):

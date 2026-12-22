@@ -118,27 +118,20 @@ menu -> Install Shell Integration
 
 ### Terminal app configs
 
-Ghostty, iTerm2 scripts, cmux, Orca, and Zed settings live in this repository. See their READMEs for details and installation:
+Ghostty, iTerm2 scripts, and Zed settings live in this repository. Orca, cmux, and herdr settings moved to the private nkmr-jp/agent-settings repository. See their READMEs for details and installation:
 
 - [ghostty/README.md](ghostty/README.md)
-- [cmux/README.md](cmux/README.md) — User settings, sidebar integration, and plugins are managed in setup.
-- [orca/README.md](orca/README.md)
 - [iterm2/README.md](iterm2/README.md)
 - [zed/README.md](zed/README.md) — Zed keymap and settings.
 
 ```sh
-mkdir -p ~/.config/ghostty ~/.config/cmux ~/Library/Application\ Support/iTerm2/Scripts/AutoLaunch
+mkdir -p ~/.config/ghostty ~/Library/Application\ Support/iTerm2/Scripts/AutoLaunch
 ln -sf "$HOME/ghq/github.com/nkmr-jp/setup/ghostty/config" ~/.config/ghostty/config
-./cmux/link.sh --install # Run from the setup repository root
 ln -sf "$HOME/ghq/github.com/nkmr-jp/setup/iterm2/PaneCount.py" ~/Library/Application\ Support/iTerm2/Scripts/AutoLaunch/PaneCount.py
 mkdir -p ~/.config/zed
 ln -sf "$HOME/ghq/github.com/nkmr-jp/setup/zed/keymap.json" ~/.config/zed/keymap.json
 ln -sf "$HOME/ghq/github.com/nkmr-jp/setup/zed/settings.json" ~/.config/zed/settings.json
 ```
-
-For Orca, symlink the **entire directory**: atomic writes silently replace individual file symlinks.
-If `~/.orca` already exists, `ln -s` creates a link **inside** it.
-Follow [orca/README.md](orca/README.md) for the backup and replacement procedure.
 
 ### Install QucickLook Plugins
 
@@ -252,8 +245,7 @@ setup/
 │   ├── anyenv.zsh    # Cached anyenv initialization
 │   ├── goenv.zsh     # GOROOT / GOPATH resolution
 │   ├── prompt-line.zsh # Background PromptLine cache refresh
-│   ├── iterm2.zsh    # iTerm2 shell integration
-│   └── orca.zsh      # Orca workspace name reset (see orca/README.md)
+│   └── iterm2.zsh    # iTerm2 shell integration
 ├── tools/            # Tool-specific configurations
 ├── bin/              # Local executables (symlinked into ~/bin)
 ├── gitconfig         # Git configuration
@@ -262,7 +254,7 @@ setup/
 
 ## Agent Plugins
 
-The `session-monitor` plugin and the AI tool aliases (`zsh/ai.zsh`) moved to the private
+The `session-monitor` plugin, the AI tool aliases (`zsh/ai.zsh`), and the Orca shell hook (`zsh/orca.zsh`) moved to the private
 nkmr-jp/agent-settings repository, and the `setup` plugin marketplace is retired.
 The copies left under `plugins/` are no longer maintained and will be removed.
 `zsh/init.zsh` loads the aliases only when that repository is cloned.

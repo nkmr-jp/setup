@@ -1,9 +1,0 @@
-# Ignore state generated automatically by Orca in this directory (~/.orca).
-# Only the files listed below are managed; ignore all other state.
-*
-!.gitignore
-!README.md
-!keybindings.json
-!check-keybindings.py
-!workspace-name-watch.zsh
-!worktree-remove.sh

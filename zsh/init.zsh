@@ -64,19 +64,19 @@ source "$SETUP_DIR/zsh/anyenv.zsh"
 source "$SETUP_DIR/zsh/goenv.zsh"
 source "$SETUP_DIR/zsh/prompt-line.zsh"
 # AI tool aliases live in the agent-settings repository; skip them when it is not cloned.
-AGENT_SETTINGS_ZSH="$HOME/ghq/github.com/nkmr-jp/agent-settings/zsh/ai.zsh"
-[[ -r "$AGENT_SETTINGS_ZSH" ]] && source "$AGENT_SETTINGS_ZSH"
-unset AGENT_SETTINGS_ZSH
+AGENT_SETTINGS_ZSH="$HOME/ghq/github.com/nkmr-jp/agent-settings/zsh"
+[[ -r "$AGENT_SETTINGS_ZSH/ai.zsh" ]] && source "$AGENT_SETTINGS_ZSH/ai.zsh"
 source "$SETUP_DIR/zsh/aliases.zsh"
 source "$SETUP_DIR/zsh/functions.zsh"
 source "$SETUP_DIR/zsh/redact-env.zsh"
 source "$SETUP_DIR/zsh/keybindings.zsh"
 source "$SETUP_DIR/zsh/iterm2.zsh"
-source "$SETUP_DIR/zsh/orca.zsh"
+[[ -r "$AGENT_SETTINGS_ZSH/orca.zsh" ]] && source "$AGENT_SETTINGS_ZSH/orca.zsh"
+unset AGENT_SETTINGS_ZSH
 # test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh" # Official iTerm integration
 
 # Display cwd in the cmux sidebar (inside cmux only).
-if [[ -n "$CMUX_SHELL_INTEGRATION" ]]; then
+if [[ -n "$CMUX_SHELL_INTEGRATION" && -r "$HOME/.config/cmux/sidebar-cwd.zsh" ]]; then
     source "$HOME/.config/cmux/sidebar-cwd.zsh"
 fi
 

@@ -16,7 +16,7 @@ Restart Ghostty or press `cmd+shift+,` to reload the configuration.
 ### Keybindings
 
 Bindings align with [cmux](https://github.com/manaflow-ai/cmux) shortcuts
-(`../cmux/cmux.json`). Only terminal operations are mapped;
+(`cmux/cmux.json` in nkmr-jp/agent-settings). Only terminal operations are mapped;
 browser/sidebar/workspace operations are excluded.
 
 Main bindings:

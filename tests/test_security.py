@@ -1,14 +1,9 @@
-"""Isolated regressions for hook payload handling and non-destructive installation."""
-import json
+"""Isolated regressions for non-destructive installation."""
 import os
 from pathlib import Path
 import shutil
-import shlex
-import signal
-import stat
 import subprocess
 import tempfile
-import time
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,106 +22,12 @@ class SecurityTest(unittest.TestCase):
         self.fake.mkdir()
         self.env = {k: v for k, v in os.environ.items() if not k.startswith(("CMUX_", "SESSION_MONITOR_", "CLAUDE_PLUGIN_"))}
         self.env.update(HOME=str(self.home), TMPDIR=str(self.tmp), PATH=str(self.fake)+":"+os.environ["PATH"])
-        self.stub("cmux", "exit 1")
 
     def stub(self, name, body):
         path = self.fake / name
         path.write_text("#!/bin/sh\n"+body+"\n")
         path.chmod(0o755)
         return path
-
-    def wait_for(self, predicate):
-        deadline = time.monotonic() + 4
-        while time.monotonic() < deadline:
-            if predicate():
-                return
-            time.sleep(.02)
-        self.fail("timed out waiting for isolated hook")
-
-    def test_inputs_are_private_unique_and_removed(self):
-        scripts = [("session-monitor", "update-session.sh", "session-monitor-input.*"),
-                   ("cmux", "claude-status-hook.sh", "cmux-pane-state/hook-input.*"),
-                   ("cmux", "devin-statusline-hook.sh", "devin-statusline/hook-input.*")]
-        for plugin, name, pattern in scripts:
-            with self.subTest(plugin=plugin):
-                script = ROOT / "plugins" / plugin / "hooks/scripts" / name
-                procs = [subprocess.Popen(["sh", str(script), "running"], env=self.env,
-                         stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) for _ in range(2)]
-                try:
-                    self.wait_for(lambda: len(list(self.tmp.glob(pattern))) == 2)
-                    files = list(self.tmp.glob(pattern))
-                    self.assertNotEqual(files[0], files[1])
-                    for path in files:
-                        self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o600)
-                    for proc in procs:
-                        proc.communicate(b"{}", timeout=4)
-                        self.assertEqual(proc.returncode, 0)
-                    self.wait_for(lambda: not list(self.tmp.glob(pattern)))
-                finally:
-                    for proc in procs:
-                        if proc.poll() is None:
-                            proc.kill(); proc.communicate()
-
-    def test_session_end_retains_payload_after_parent_cleanup(self):
-        # Use real nohup: a shell stub drops its inherited SIGHUP protection.
-        source = ROOT / "plugins/session-monitor/hooks/scripts/update-session.sh"
-        script = self.base / "session-hook.sh"
-        trace = self.base / "hook.trace"
-        child_pid_file = self.base / "child-pid"
-        release = self.base / "release-child"
-        done = self.base / "child-done"
-        actual_nohup = shutil.which("nohup")
-        self.assertIsNotNone(actual_nohup)
-        fixture = source.read_text().replace('/usr/bin/open -g ', 'true ')
-        fixture = fixture.replace('exec 2>/dev/null', 'exec 2>>"$TEST_TRACE"')
-        fixture = fixture.replace('3<&- >/dev/null 2>&1 &', '3<&- >/dev/null 2>>"$TEST_TRACE" &')
-        fixture = fixture.replace('SESSION_MONITOR_BG=1 nohup ',
-                                  'SESSION_MONITOR_BG=1 '+shlex.quote(actual_nohup)+' ')
-        # Hold the child before reading stdin until the parent has exited/unlinked.
-        gate = '\n'.join([
-            'if [ "${SESSION_MONITOR_BG:-}" = 1 ]; then',
-            '  printf "%s\\n" "$$" > "$TEST_CHILD_PID"',
-            '  while [ ! -f "$TEST_RELEASE" ]; do sleep 0.01; done',
-            'fi',
-        ])
-        fixture = fixture.replace('umask 077', 'umask 077\n'+gate, 1)
-        fixture = fixture.replace('\nexit 0\n', '\n: > "$TEST_CHILD_DONE"\nexit 0\n')
-        script.write_text(fixture)
-        script.chmod(0o755)
-        data = self.home / "data"
-        data.mkdir()
-        sessions = data / "sessions.jsonl"
-        sessions.write_text(json.dumps({"session_id":"finish", "cwd":"fixture"})+"\n"+json.dumps({"session_id":"keep"})+"\n")
-        payload = json.dumps({"session_id":"finish", "cwd":str(self.home), "hook_event_name":"SessionEnd"})
-        env = self.env | {"CLAUDE_PLUGIN_DATA":str(data), "TEST_CHILD_PID":str(child_pid_file),
-                          "TEST_RELEASE":str(release), "TEST_CHILD_DONE":str(done), "TEST_TRACE":str(trace)}
-        child_pid = None
-        try:
-            result = subprocess.run(["sh", str(script)], input=payload, text=True,
-                                    env=env, capture_output=True, timeout=4)
-            self.assertEqual(result.returncode, 0, result.stderr)
-            try:
-                self.wait_for(lambda: child_pid_file.exists() and child_pid_file.read_text().strip())
-            except AssertionError as exc:
-                self.fail(str(exc)+": "+(trace.read_text() if trace.exists() else "no trace"))
-            child_pid = int(child_pid_file.read_text())
-            self.assertFalse(list(self.tmp.glob('session-monitor-input.*')))
-            # A real detached worker must survive HUP while awaiting input.
-            os.kill(child_pid, signal.SIGHUP)
-            release.touch()
-            self.wait_for(done.exists)
-            self.assertNotIn('finish', sessions.read_text())
-            self.assertIn('keep', sessions.read_text())
-            self.assertEqual(stat.S_IMODE(sessions.stat().st_mode), 0o600)
-            self.wait_for(lambda: not list(self.tmp.glob('session-monitor-input.*')))
-            self.assertFalse(list(data.glob('sessions.jsonl.tmp.*')))
-        finally:
-            release.touch()
-            if child_pid is not None and not done.exists():
-                try:
-                    os.kill(child_pid, signal.SIGTERM)
-                except ProcessLookupError:
-                    pass
 
     def test_xbar_preserves_other_plugins_and_backs_up_conflicts(self):
         target = self.home / "xbar plugins"

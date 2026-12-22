@@ -1,7 +1,7 @@
 # setup
 
 Manage OS settings, general shell configuration, tool settings, and helper scripts.
-Agent-specific settings, plugins, AI tool aliases, and the Orca, cmux, and herdr settings live in agent-settings (private). The copies under `plugins/` are retired; do not edit them.
+Agent-specific settings, plugins, AI tool aliases, and the Orca, cmux, and herdr settings live in agent-settings (private).
 
 - Do not duplicate tool implementations or settings in the agent settings repository.
 - Follow KISS, YAGNI, and DRY. Update README.md and this file when the structure changes.

@@ -256,7 +256,6 @@ setup/
 
 The `session-monitor` plugin, the AI tool aliases (`zsh/ai.zsh`), and the Orca shell hook (`zsh/orca.zsh`) moved to the private
 nkmr-jp/agent-settings repository, and the `setup` plugin marketplace is retired.
-The copies left under `plugins/` are no longer maintained and will be removed.
 `zsh/init.zsh` loads the aliases only when that repository is cloned.
 
 ## Zsh Configuration
